@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love ❤️</title>
+  <style>
+    body { font-family: 'Comic Sans MS', cursive, sans-serif; text-align: center; background: #fff0f5; color: #333; }
+    h1, h2 { color: #e91e63; }
+    .section { display: none; margin-top: 50px; }
+    button { padding: 10px 20px; margin: 20px; border: none; background: #e91e63; color: white; font-size: 16px; border-radius: 8px; cursor: pointer; }
+    .heart { font-size: 40px; color: red; }
+    .hidden { display: none; }
+    .game-grid { display: grid; grid-template-columns: repeat(4, 80px); gap: 10px; justify-content: center; margin-top: 20px; }
+    .card { width: 80px; height: 80px; background: #f8bbd0; display: flex; align-items: center; justify-content: center; font-size: 30px; cursor: pointer; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <h1>💌 For My Whole World 💌</h1>
+
+  <div id="s1" class="section" style="display:block;">
+    <h2>Step 1: Open My Letter</h2>
+    <p>Click below to reveal...</p>
+    <button onclick="next('s1','s2')">Open</button>
+  </div>
+
+  <div id="s2" class="section">
+    <h2>My Love Letter</h2>
+    <p>From the moment I met you, everything changed. You are not just part of my world... you are my whole world. 🌎❤️</p>
+    <button onclick="next('s2','s3')">Continue</button>
+  </div>
+
+  <div id="s3" class="section">
+    <h2>Step 2: A Cute Task</h2>
+    <p>Type "I Love You" to move ahead 💕</p>
+    <input id="loveInput" type="text">
+    <button onclick="checkLove()">Submit</button>
+  </div>
+
+  <div id="s4" class="section">
+    <h2>Step 3: Memory Game</h2>
+    <p>Match 2 hearts to continue!</p>
+    <div class="game-grid" id="memoryGame"></div>
+  </div>
+
+  <div id="s5" class="section">
+    <h2>Step 4: A Little Quiz 💘</h2>
+    <p>When did we first meet?</p>
+    <button onclick="quizAnswer(true)">The most magical day ever ✨</button>
+    <button onclick="quizAnswer(false)">I forgot 🙈</button>
+  </div>
+
+  <div id="s6" class="section">
+    <h2>Step 5: Final Surprise 🎉</h2>
+    <p class="heart">❤️❤️❤️</p>
+    <p>No matter what, I’ll always choose you. Forever & Always. 💍</p>
+    <p>You’re my everything, my love, my safe place, my forever.</p>
+  </div>
+
+<script>
+  function next(hide, show){
+    document.getElementById(hide).style.display = 'none';
+    document.getElementById(show).style.display = 'block';
+  }
+
+  function checkLove(){
+    let val = document.getElementById("loveInput").value;
+    if(val.toLowerCase().trim() === "i love you"){
+      next('s3','s4');
+      initMemory();
+    } else {
+      alert("Try again sweetheart 💕");
+    }
+  }
+
+  let firstCard = null;
+  function initMemory(){
+    let grid = document.getElementById("memoryGame");
+    let items = ["❤️","❤️","🌸","🌸","⭐","⭐","🎵","🎵"];
+    items.sort(()=>0.5-Math.random());
+    grid.innerHTML="";
+    items.forEach((item,i)=>{
+      let div = document.createElement("div");
+      div.className="card";
+      div.dataset.val=item;
+      div.innerHTML="?";
+      div.onclick=function(){
+        if(div.innerHTML=="?"){
+          div.innerHTML=item;
+          if(firstCard==null){
+            firstCard=div;
+          } else {
+            if(firstCard.dataset.val===div.dataset.val && firstCard!==div){
+              firstCard=null;
+              if([...document.querySelectorAll('.card')].every(c=>c.innerHTML!=="?")){
+                setTimeout(()=>next('s4','s5'),500);
+              }
+            } else {
+              let temp=firstCard;
+              setTimeout(()=>{ div.innerHTML="?"; temp.innerHTML="?"; firstCard=null; },800);
+            }
+          }
+        }
+      }
+      grid.appendChild(div);
+    });
+  }
+
+  function quizAnswer(correct){
+    if(correct){
+      next('s5','s6');
+    } else {
+      alert("Nope 😘 Try again!");
+    }
+  }
+</script>
+
+</body>
+</html>
